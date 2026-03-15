@@ -4,8 +4,8 @@ import jakarta.persistence.*;
 import java.time.OffsetDateTime;
 
 @Entity
-@Table(name = "task")
-public class Task {
+@Table(name = "tasks")
+public class Tasks {
     
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -20,11 +20,11 @@ public class Task {
     @Column(name = "created_at", nullable = false, insertable = false, updatable = false)
     private OffsetDateTime createdAt;
 
-    protected Task() {
+    protected Tasks() {
         // JPA用
     }
 
-    public Task(String title) {
+    public Tasks(String title) {
         this.title = title;
     }
 
