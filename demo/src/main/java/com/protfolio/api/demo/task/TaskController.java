@@ -1,9 +1,8 @@
 package com.protfolio.api.demo.task;
 
-import  org.springframework.web.bind.annotation.*;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
+import java.util.List;
 
+import  org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/tasks")
@@ -16,8 +15,16 @@ public class TaskController {
     }
     
     @PostMapping
-    public Tasks create(@RequestBody CreateTaskRequest request) {
-        Tasks task = new Tasks(request.title());
+    public Task create(@RequestBody CreateTaskRequest request) {
+        Task task = new Task(request.title());
         return repository.save(task);
+    }
+
+    @GetMapping
+    public List<TaskResponse> select() {
+        return repository.findAll()
+            .stream()
+            .map(TaskResponse::from)
+            .toList();
     }
 }
