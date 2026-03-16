@@ -5,7 +5,7 @@ import java.time.OffsetDateTime;
 
 @Entity
 @Table(name = "tasks")
-public class Tasks {
+public class Task {
     
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -20,11 +20,11 @@ public class Tasks {
     @Column(name = "created_at", nullable = false, insertable = false, updatable = false)
     private OffsetDateTime createdAt;
 
-    protected Tasks() {
+    protected Task() {
         // JPA用
     }
 
-    public Tasks(String title) {
+    public Task(String title) {
         this.title = title;
     }
 
