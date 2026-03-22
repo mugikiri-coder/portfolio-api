@@ -3,6 +3,7 @@ package com.protfolio.api.demo.task;
 import java.util.List;
 
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
@@ -18,15 +19,23 @@ public class TaskController {
     public TaskController(TaskRepository repository) {
         this.repository = repository;
     }
+
+    private Task getTaskOrThrow(Long id) {
+        return repository.findById(id)
+            .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND,"Task not found"));
+    }
     
     @PostMapping
-    public Task create(@RequestBody CreateTaskRequest request) {
+    public ResponseEntity<TaskResponse> create(@Valid @RequestBody CreateTaskRequest request) {
         Task task = new Task(request.title());
-        return repository.save(task);
+        Task result = repository.save(task);
+        return ResponseEntity
+            .status(HttpStatus.CREATED)
+            .body(TaskResponse.from(result));
     }
 
     @GetMapping
-    public List<TaskResponse> select() {
+    public List<TaskResponse> findAll() {
         return repository.findAll()
             .stream()
             .map(TaskResponse::from)
@@ -34,9 +43,8 @@ public class TaskController {
     }
 
     @GetMapping("/{id}")
-    public TaskResponse selectById(@PathVariable Long id) {
-        Task task = repository.findById(id)
-            .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND,"Task not found"));
+    public TaskResponse findById(@PathVariable Long id) {
+        Task task = getTaskOrThrow(id);
         return TaskResponse.from(task);
     }
 
@@ -44,8 +52,7 @@ public class TaskController {
     public TaskResponse update(@PathVariable Long id, @Valid @RequestBody PutTaskRequest request) {
 
         // 既存データ取得
-        Task task = repository.findById(id)
-            .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND,"Task not found"));
+        Task task = getTaskOrThrow(id);
 
         // 変更点反映
         task.setTitle(request.title());
@@ -62,8 +69,7 @@ public class TaskController {
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void delete(@PathVariable Long id) {
         // 既存データ取得
-        Task task = repository.findById(id)
-            .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND,"Task not found"));
+        Task task = getTaskOrThrow(id);
 
         repository.delete(task);
     }
