@@ -47,4 +47,12 @@ public class Task {
     public void markDone() {
         this.done = true;
     }
+
+    public void setTitle(String title) {
+        this.title = title;
+    }
+
+    public void setDone(boolean done) {
+        this.done = done;
+    }
 }
