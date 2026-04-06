@@ -69,6 +69,7 @@ Invoke-RestMethod -Method POST `
   -Uri "http://127.0.0.1:8080/auth/register" `
   -ContentType "application/json" `
   -Body '{"email":"test@example.com","password":"12345"}'
+環境によっては localhost が IPv6 (::1) に解決され、接続できない場合があります。
 
 ## Logs
 docker compose logs -f app
