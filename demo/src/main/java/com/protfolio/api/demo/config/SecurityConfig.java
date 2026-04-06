@@ -24,6 +24,7 @@ public class SecurityConfig {
         http
             .csrf(csrf -> csrf.disable())
             .authorizeHttpRequests(auth -> auth
+                    .requestMatchers("/health").permitAll()
                     .requestMatchers("/auth/**").permitAll()
                     .requestMatchers("/tasks/**").authenticated()
                     .anyRequest().authenticated()

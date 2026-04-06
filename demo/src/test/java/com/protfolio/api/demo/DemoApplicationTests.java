@@ -2,10 +2,10 @@ package com.protfolio.api.demo;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.ActiveProfiles;
 
-@SpringBootTest(properties = {
-        "jwt.secret=test-secret-key-test-secret-key-1234567890"
-})
+@SpringBootTest
+@ActiveProfiles("test")
 class DemoApplicationTests {
 
 	@Test
