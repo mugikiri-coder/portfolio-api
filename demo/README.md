@@ -33,7 +33,7 @@ docker compose down -v
 |Method|path|Description|Auth|
 |------|----|-----------|----|
 |POST|/auth/register|register user|No|
-|GET|/auth/login|login & get JWT|No|
+|POST|/auth/login|login & get JWT|No|
 |GET|/health|health check|No|
 |GET|/tasks|get task list|yes|
 |GET|/tasks/{id}|get task|yes|
