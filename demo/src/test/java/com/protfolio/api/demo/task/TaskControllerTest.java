@@ -1,5 +1,6 @@
 package com.protfolio.api.demo.task;
 
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.when;
 import java.util.List;
 import org.junit.jupiter.api.Test;
@@ -7,6 +8,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.http.MediaType;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
@@ -53,4 +55,48 @@ public class TaskControllerTest {
                  .andExpect(MockMvcResultMatchers.content().contentTypeCompatibleWith("application/json"))
             .andExpect(MockMvcResultMatchers.jsonPath("$.length()").value(0));
     }
+
+    @Test
+    void postTask_return200() throws Exception {
+
+        when(repository.save(any(Task.class))).thenReturn(new Task("task01_20260407"));
+
+        mockMvc.perform(MockMvcRequestBuilders.post("/tasks")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("""
+                    {"title":"task01_20260407"}
+                """))
+                .andExpect(MockMvcResultMatchers.status().isCreated());
+    }
+
+    @Test
+    void postTask_return400_titleIsEmpty() throws Exception {
+        mockMvc.perform(MockMvcRequestBuilders.post("/tasks")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("""
+                    {"title":""}
+                """))
+                .andExpect(MockMvcResultMatchers.status().isBadRequest());
+    }
+
+    @Test
+    void postTask_return400_titleIsBlank() throws Exception {
+        mockMvc.perform(MockMvcRequestBuilders.post("/tasks")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("""
+                    {"title":" "}
+                """))
+                .andExpect(MockMvcResultMatchers.status().isBadRequest());
+    }
+
+    @Test
+    void postTask_return400_titleIsNull() throws Exception {
+        mockMvc.perform(MockMvcRequestBuilders.post("/tasks")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("""
+                    {"title":null}
+                """))
+                .andExpect(MockMvcResultMatchers.status().isBadRequest());
+    }
+
 }

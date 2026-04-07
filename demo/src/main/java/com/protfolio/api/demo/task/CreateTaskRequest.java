@@ -1,5 +1,10 @@
 package com.protfolio.api.demo.task;
 
-public record CreateTaskRequest(String title) {
+import jakarta.validation.constraints.NotBlank;
+
+public record CreateTaskRequest(
+    @NotBlank(message = "title is required.")
+    String title
+) {
 
 }
