@@ -7,6 +7,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import jakarta.validation.Valid;
 
 
@@ -25,6 +26,7 @@ public class TaskController {
             .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND,"Task not found"));
     }
     
+    @SecurityRequirement(name = "bearerAuth")
     @PostMapping
     public ResponseEntity<TaskResponse> create(@Valid @RequestBody CreateTaskRequest request) {
         Task task = new Task(request.title());
@@ -34,6 +36,7 @@ public class TaskController {
             .body(TaskResponse.from(result));
     }
 
+    @SecurityRequirement(name = "bearerAuth")
     @GetMapping
     public List<TaskResponse> findAll() {
         return repository.findAll()
@@ -42,12 +45,14 @@ public class TaskController {
             .toList();
     }
 
+    @SecurityRequirement(name = "bearerAuth")
     @GetMapping("/{id}")
     public TaskResponse findById(@PathVariable Long id) {
         Task task = getTaskOrThrow(id);
         return TaskResponse.from(task);
     }
 
+    @SecurityRequirement(name = "bearerAuth")
     @PutMapping("/{id}")
     public TaskResponse update(@PathVariable Long id, @Valid @RequestBody PutTaskRequest request) {
 
@@ -65,6 +70,7 @@ public class TaskController {
         return TaskResponse.from(result);
     }
   
+    @SecurityRequirement(name = "bearerAuth")
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void delete(@PathVariable Long id) {
