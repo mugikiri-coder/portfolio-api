@@ -1,5 +1,9 @@
 package com.protfolio.api.demo.user;
 
-public record RegisterUserRequest(String email, String password) {
-    
+import jakarta.validation.constraints.NotBlank;
+
+public record RegisterUserRequest(
+    @NotBlank(message = "must not be blank")
+    String email, 
+    String password) {
 }
