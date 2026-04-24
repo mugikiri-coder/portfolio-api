@@ -48,6 +48,23 @@ docker compose down -v
 ```json
 {"token":"..."}
 ```
+## Error Response
+
+All error responses follow this format:
+
+- timestamp: Time when the error occurred
+- requestId: Unique ID for tracing logs
+- status: HTTP status code
+- code: Application-specific error code
+- error: HTTP reason phrase
+- message: Human-readable message
+- path: Request path
+
+## Error Codes
+
+- TASK_NOT_FOUND: Task does not exist
+- VALIDATION_ERROR: Request validation failed
+- UNAUTHORIZED: Authentication is required
 
 ## Architecture
 app: Spring Boot API
