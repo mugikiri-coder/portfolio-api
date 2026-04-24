@@ -53,5 +53,5 @@ public class RequestLoggingFilter extends OncePerRequestFilter {
             log.info("END {} {} -> status={} duration={}ms", method, fullPath, status, duration - startTime);
             MDC.clear();;
         }
-        }
+    }
 }

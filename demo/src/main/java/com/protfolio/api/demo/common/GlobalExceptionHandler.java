@@ -1,7 +1,6 @@
 package com.protfolio.api.demo.common;
 
 import java.time.LocalDateTime;
-import java.util.NoSuchElementException;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -19,31 +18,6 @@ import jakarta.servlet.http.HttpServletRequest;
 public class GlobalExceptionHandler {
     
     private static final Logger log = LoggerFactory.getLogger(RequestLoggingFilter.class);
-
-    @ExceptionHandler(NoSuchElementException.class)
-    public ResponseEntity<ErrorResponse> handleNoSuchElement(
-            NoSuchElementException ex, 
-            HttpServletRequest request
-    ) {
-        log.warn("Not found: method={} path={} message={}", 
-                request.getMethod(),
-                request.getRequestURI(),
-                ex.getMessage()
-        );
-
-        String requestId = MDC.get("requestId");
-
-        ErrorResponse body = new ErrorResponse(
-                LocalDateTime.now(), 
-                requestId,
-                HttpStatus.NOT_FOUND.value(), 
-                HttpStatus.NOT_FOUND.getReasonPhrase(), 
-                ex.getMessage(), 
-                request.getRequestURI()
-        );
-
-        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(body);
-    }
 
     @ExceptionHandler(ResponseStatusException.class)
     public ResponseEntity<ErrorResponse> handleReponseStatus(
@@ -63,8 +37,9 @@ public class GlobalExceptionHandler {
                 LocalDateTime.now(), 
                 requestId,
                 ex.getStatusCode().value(), 
-                ex.getStatusCode().toString(), 
-                ex.getMessage(), 
+                "TASK_NOT_FOUND",
+                HttpStatus.NOT_FOUND.getReasonPhrase(), 
+                ex.getReason(), 
                 request.getRequestURI()
         );
 
@@ -78,7 +53,7 @@ public class GlobalExceptionHandler {
     ) {
         String message = ex.getBindingResult().getFieldErrors().stream()
                             .findFirst()
-                            .map(error -> error.getField() + " " + error.getDefaultMessage())
+                            .map(error -> error.getDefaultMessage())
                             .orElse("validation error");
 
         log.warn("Validation error: method={} path={} message={}", 
@@ -93,6 +68,7 @@ public class GlobalExceptionHandler {
                 LocalDateTime.now(), 
                 requestId,
                 HttpStatus.BAD_REQUEST.value(), 
+                "VALIDATAION_ERROR",
                 HttpStatus.BAD_REQUEST.getReasonPhrase(), 
                 message, 
                 request.getRequestURI()
@@ -119,6 +95,7 @@ public class GlobalExceptionHandler {
                 LocalDateTime.now(), 
                 requestId,
                 HttpStatus.INTERNAL_SERVER_ERROR.value(), 
+                "INTERNAL_SERVER_ERROR",
                 HttpStatus.INTERNAL_SERVER_ERROR.getReasonPhrase(), 
                 "Unexpected error occurred", 
                 request.getRequestURI()
