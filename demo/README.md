@@ -79,6 +79,15 @@ db: PostgreSQL
 
 ## Test
 mvnw.cmd test
+### Tasks
+- GET /tasks が正常に一覧を返すことを確認（200）
+- GET /tasks が空配列を返すことを確認（200）
+- POST /tasks が正常入力で作成されることを確認（201）
+- POST /tasks が不正入力（empty / blank / null）で400 を返すことを確認
+- 未認証で /tasks にアクセスした場合 401 を返すことを確認
+### Auth
+- POST /auth/register が正常入力で 201 を返すことを確認
+- POST /auth/register が不正入力で 400 を返すことを確認（バリデーション）
 
 ## API Check
 Note: Use 127.0.0.1 instead of localhost due to WSL networking behavior.
