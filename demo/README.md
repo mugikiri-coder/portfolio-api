@@ -290,6 +290,7 @@ Invoke-RestMethod -Method POST `
 - Spring Security FilterChainによる認証処理の流れの理解
 
 ## 改善点
+- JWTシークレットの環境変数化（ハードコーディング解消）
 - /tasks におけるService層の導入
 - TaskとUserの紐づけ、およびユーザー単位でのTask管理
 - CI/CDによる自動テスト導入
